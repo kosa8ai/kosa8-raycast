@@ -1,0 +1,85 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "kosa8",
+  "title": "kosa8",
+  "description": "Run commands in sealed kosa8 microVM sandboxes and manage your kosa8 Cloud sandboxes, from Raycast and Raycast AI.",
+  "icon": "extension-icon.png",
+  "author": "REPLACE_WITH_RAYCAST_USERNAME",
+  "categories": [
+    "Developer Tools",
+    "Security"
+  ],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "run-command",
+      "title": "Run Command in Sandbox",
+      "subtitle": "kosa8",
+      "description": "Run a shell command in a fresh kosa8 sandbox and see its output. The sandbox is removed afterwards.",
+      "mode": "view"
+    },
+    {
+      "name": "sandboxes",
+      "title": "Search Sandboxes",
+      "subtitle": "kosa8",
+      "description": "List your kosa8 Cloud sandboxes, open one in the dashboard, put it to sleep or delete it.",
+      "mode": "view"
+    }
+  ],
+  "tools": [
+    {
+      "name": "run-command",
+      "title": "Run Command in Sandbox",
+      "description": "Run a shell command in a fresh, isolated kosa8 microVM sandbox and return stdout, stderr and the exit code. Use it to run code or try commands safely, away from the user's machine."
+    }
+  ],
+  "ai": {
+    "evals": [
+      {
+        "input": "@kosa8 print the first 10 fibonacci numbers with python",
+        "expected": [
+          {
+            "callsTool": {
+              "name": "run-command",
+              "arguments": {
+                "command": {
+                  "includes": "python"
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "preferences": [
+    {
+      "name": "apiKey",
+      "title": "API Key",
+      "description": "A kosa8 Cloud API key (k8c_live_...). Create one at app.kosa8.com under Keys & secrets.",
+      "type": "password",
+      "required": true
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^2.14.0",
+    "@raycast/utils": "^2.3.3"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.2.0",
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.0.10",
+    "eslint": "^9.22.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2"
+  },
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "test": "node --test test/*.test.ts",
+    "prepublishOnly": "echo \"\\n\\nIt seems like you are trying to publish the Raycast extension to npm.\\n\\nIf you did intend to publish it to npm, remove the \\`prepublishOnly\\` script and rerun \\`npm publish\\` again.\\nIf you wanted to publish it to the Raycast Store instead, use \\`npm run publish\\` instead.\\n\\n\" && exit 1",
+    "publish": "npx @raycast/api@latest publish"
+  }
+}
