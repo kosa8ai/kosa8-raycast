@@ -1,5 +1,7 @@
 # kosa8 for Raycast
 
+**[kosa8](https://kosa8.com): Zero Trust cybersecurity infrastructure for AI agents.** Every agent sealed in its own microVM. Every action verified and recorded.
+
 Run commands in sealed [kosa8](https://kosa8.com) microVM sandboxes, and manage your kosa8 Cloud sandboxes, from Raycast.
 
 - **Run Command in Sandbox:** type a shell command, for example `python3 -c 'print(6 * 7)'`. It runs in a fresh sandbox that is removed afterwards, and you see stdout, stderr and the exit code.
