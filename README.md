@@ -12,7 +12,7 @@ Each kosa8 sandbox is a microVM with its own Linux kernel. Network rules and key
 
 ## Setup
 
-1. Create an API key at [app.kosa8.com](https://app.kosa8.com), under Keys & secrets. The Starter plan is free, with no card, and includes $10 of one-time kosa8 Cloud usage. See [pricing](https://kosa8.com/pricing/).
+1. Create an API key at [app.kosa8.com](https://app.kosa8.com), under Keys & secrets. The Starter plan is free, with no card. See [pricing](https://kosa8.com/pricing/).
 2. Paste the key into the extension's preferences the first time you run a command.
 
 ## Development
